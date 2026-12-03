@@ -1,0 +1,8 @@
+{
+	"name": "@rabbit-company/ml-dsa",
+	"version": "1.0.0",
+	"exports": "./src/mldsa.ts",
+	"publish": {
+		"include": ["LICENSE", "README.md", "src/mldsa.ts", "src/mldsa_wasm.js", "src/mldsa_wasm.d.ts", "src/mldsa_wasm_base64.ts"]
+	}
+}

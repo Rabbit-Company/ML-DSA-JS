@@ -1,0 +1,58 @@
+{
+	"name": "@rabbit-company/ml-dsa",
+	"version": "1.0.0",
+	"main": "./module/mldsa.js",
+	"types": "./module/mldsa.d.ts",
+	"exports": {
+		".": {
+			"types": "./module/mldsa.d.ts",
+			"default": "./module/mldsa.js"
+		}
+	},
+	"description": "ML-DSA (FIPS 204) post-quantum signatures for JavaScript, compiled to WebAssembly from RustCrypto",
+	"type": "module",
+	"sideEffects": false,
+	"homepage": "https://github.com/Rabbit-Company/ML-DSA-JS",
+	"funding": "https://rabbit-company.com/donation",
+	"author": "Rabbit Company <info@rabbit-company.com>",
+	"license": "MIT",
+	"private": false,
+	"scripts": {
+		"build-rust": "cargo test --release && wasm-pack build --target web --out-name mldsa_wasm --scope rabbit-company && bun embed-wasm.ts",
+		"build": "bun run build.ts",
+		"test": "bun test",
+		"typecheck": "tsc --noEmit"
+	},
+	"files": [
+		"module/mldsa.js",
+		"module/mldsa.d.ts"
+	],
+	"repository": {
+		"type": "git",
+		"url": "git+https://github.com/Rabbit-Company/ML-DSA-JS.git"
+	},
+	"contributors": [
+		"Rabbit Company <info@rabbit-company.com> (https://github.com/Rabbit-Company)"
+	],
+	"bugs": {
+		"url": "https://github.com/Rabbit-Company/ML-DSA-JS/issues",
+		"email": "info@rabbit-company.com"
+	},
+	"keywords": [
+		"ml-dsa",
+		"dilithium",
+		"fips-204",
+		"post-quantum",
+		"pqc",
+		"signature",
+		"signing",
+		"wasm",
+		"security"
+	],
+	"devDependencies": {
+		"@rabbit-company/logger": "^5.6.1",
+		"@types/bun": "^1.4.5",
+		"bun-plugin-dts": "^0.4.0",
+		"wasm-pack": "^0.15.1"
+	}
+}
